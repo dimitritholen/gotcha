@@ -38,9 +38,17 @@ git clone https://github.com/dimitritholen/gotcha.git ~/.local/share/gotcha
 ~/.local/share/gotcha/install.sh -d ~/my-gotchas  # or another gotchas directory
 ```
 
+On Windows (PowerShell 5.1 or 7, no admin rights needed):
+
+```powershell
+git clone https://github.com/dimitritholen/gotcha.git $HOME\.local\share\gotcha
+powershell -ExecutionPolicy Bypass -File $HOME\.local\share\gotcha\install.ps1            # gotchas in ~\.gotchas
+powershell -ExecutionPolicy Bypass -File $HOME\.local\share\gotcha\install.ps1 -Dir D:\my-gotchas claude
+```
+
 Then start a new agent session.
 
-`install.sh` (Linux, macOS, WSL; safe to rerun):
+`install.sh` (Linux, macOS, WSL) and `install.ps1` (Windows, with junctions) do the same and are safe to rerun:
 
 - creates the gotchas directory with a starter `SKILL.md` if it has none, links `core/` in it to this repo's `core/`, and adds `core` to its `.gitignore`;
 - links the gotchas directory as `~/.agents/skills/gotchas` (read by Codex and Pi) and, for Claude, `~/.claude/skills/gotchas`;

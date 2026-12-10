@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fc light" viewBox="0 0 936 520" width="936" height="520">
+  <style>
+    .fc { --bg:#ffffff; --line:#8b98aa; --text:#2e3746; --muted:#6b7584; --surface:#f5f6f8; --outline:#c6cdd6; --pill:#ffffff; --pill-line:#aab4c1; --action:#a6afbc; --action-text:#ffffff; --system:#eceef2; --tag:#f0f2f5; --ui:#5a626d; --ok:#3cc25b; --err:#f06a6a; --ok-soft:#e2f5e7; --ok-text:#2c7a45; --err-soft:#fde7e9; --err-text:#c4424c; }
+    .fc.dark { --bg:#14171c; --line:#6d7a8c; --text:#e6e9ee; --muted:#9aa3b0; --surface:#1d2128; --outline:#3b424d; --pill:#1a1e24; --pill-line:#4b5463; --action:#4a5463; --action-text:#f1f3f6; --system:#262b33; --tag:#232830; --ui:#8a94a2; --ok:#33b552; --err:#e25e5e; --ok-soft:#17321f; --ok-text:#80d898; --err-soft:#3a1d22; --err-text:#f08b93; }
+    @media (prefers-color-scheme: dark) {
+      .fc.auto { --bg:#14171c; --line:#6d7a8c; --text:#e6e9ee; --muted:#9aa3b0; --surface:#1d2128; --outline:#3b424d; --pill:#1a1e24; --pill-line:#4b5463; --action:#4a5463; --action-text:#f1f3f6; --system:#262b33; --tag:#232830; --ui:#8a94a2; --ok:#33b552; --err:#e25e5e; --ok-soft:#17321f; --ok-text:#80d898; --err-soft:#3a1d22; --err-text:#f08b93; }
+    }
+    .fc text { font-family: Inter, "Segoe UI", "Helvetica Neue", Arial, "Liberation Sans", sans-serif; font-size: 12px; fill: var(--text); }
+    .bg { fill: var(--bg); }
+    .edge { fill: none; stroke: var(--line); stroke-width: 1.25; }
+    .edge.dashed { stroke-dasharray: 4 3; }
+    .m-arrow { fill: var(--line); }
+    .m-dot { fill: var(--bg); stroke: var(--line); stroke-width: 1.25; }
+    .screen { fill: var(--surface); stroke: var(--outline); stroke-width: 1; }
+    .screen-ui { fill: var(--ui); }
+    .caption { fill: var(--muted); font-size: 11px; }
+    .option { fill: var(--pill); stroke: var(--pill-line); stroke-width: 1.25; }
+    .num { fill: var(--pill); stroke: var(--pill-line); stroke-width: 1.25; }
+    .fc .num-text { font-size: 11px; font-weight: 600; }
+    .fc .label { font-weight: 600; }
+    .action { fill: var(--action); }
+    .fc .action-text { fill: var(--action-text); font-weight: 600; }
+    .system { fill: var(--system); }
+    .decision { fill: var(--bg); stroke: var(--line); stroke-width: 1.25; stroke-dasharray: 4 3; }
+    .tag { fill: var(--tag); }
+    .fc .tag-text { fill: var(--muted); font-size: 11px; }
+    .badge-ok { fill: var(--ok); }
+    .badge-err { fill: var(--err); }
+    .badge-mark { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .end-ok { fill: var(--ok-soft); }
+    .fc .end-ok-text { fill: var(--ok-text); font-weight: 600; }
+    .end-err { fill: var(--err-soft); }
+    .fc .end-err-text { fill: var(--err-text); font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 7 7" refX="7" refY="3.5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="m-arrow" d="M0,0 L7,3.5 L0,7 z"/>
+    </marker>
+    <marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse">
+      <circle class="m-dot" cx="4" cy="4" r="2.75"/>
+    </marker>
+  </defs>
+<rect class="bg" width="936" height="520"/>
+<rect class="screen" x="113" y="30" width="34" height="60" rx="6"/><text class="caption" x="130" y="108" text-anchor="middle">Skill description</text><text class="caption" x="130" y="122" text-anchor="middle">(always loaded)</text>
+<rect class="screen" x="573" y="30" width="34" height="60" rx="6"/><text class="caption" x="590" y="108" text-anchor="middle">CLAUDE.md rule line</text><text class="caption" x="590" y="122" text-anchor="middle">(always loaded)</text>
+<rect class="action" x="30" y="154" width="84" height="32" rx="16"/><text class="action-text" x="72" y="170" dy="0.35em" text-anchor="middle">New task</text>
+<polygon class="decision" points="230,110 290,170 230,230 170,170"/><text class="label" x="230" y="155" dy="0.35em" text-anchor="middle">Touches a</text><text class="label" x="230" y="170" dy="0.35em" text-anchor="middle">listed</text><text class="label" x="230" y="185" dy="0.35em" text-anchor="middle">domain?</text>
+<rect class="option" x="340" y="156" width="140" height="28" rx="14"/><text class="label" x="410" y="170" dy="0.35em" text-anchor="middle">Read domain file</text>
+<rect class="option" x="520" y="156" width="112" height="28" rx="14"/><text class="label" x="576" y="170" dy="0.35em" text-anchor="middle">Work on task</text>
+<polygon class="decision" points="720,110 780,170 720,230 660,170"/><text class="label" x="720" y="162.5" dy="0.35em" text-anchor="middle">Pitfall or</text><text class="label" x="720" y="177.5" dy="0.35em" text-anchor="middle">convention?</text>
+<rect class="end-ok" x="850" y="156" width="56" height="28" rx="14"/><text class="end-ok-text" x="878" y="170" dy="0.35em" text-anchor="middle">Done</text>
+<polygon class="decision" points="720,290 780,350 720,410 660,350"/><text class="label" x="720" y="342.5" dy="0.35em" text-anchor="middle">Only about</text><text class="label" x="720" y="357.5" dy="0.35em" text-anchor="middle">this project?</text>
+<rect class="option" x="636" y="462" width="168" height="28" rx="14"/><text class="label" x="720" y="476" dy="0.35em" text-anchor="middle">Add to project skill</text>
+<rect class="action" x="422" y="334" width="161" height="32" rx="16"/><text class="action-text" x="502.5" y="350" dy="0.35em" text-anchor="middle">Add to global skill</text>
+<rect class="end-ok" x="80" y="336" width="189" height="28" rx="14"/><text class="end-ok-text" x="174.5" y="350" dy="0.35em" text-anchor="middle">Synced on every machine</text>
+<path class="edge dashed" d="M147,60 H222 Q230,60 230,68 V110" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+<path class="edge dashed" d="M607,60 H712 Q720,60 720,68 V110" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+<path class="edge" d="M114,170 H170" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+<path class="edge" d="M290,170 H340" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+<path class="edge" d="M230,230 V262 Q230,270 238,270 H568 Q576,270 576,262 V184" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+<path class="edge" d="M480,170 H520" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+<path class="edge" d="M632,170 H660" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+<path class="edge" d="M780,170 H850" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+<path class="edge" d="M720,230 V290" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+<path class="edge" d="M720,410 V462" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+<path class="edge" d="M660,350 H583" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+<path class="edge dashed" d="M422,350 H269" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+<circle class="badge-ok" cx="312" cy="170" r="9"/><path class="badge-mark" d="M308,170 L311,173 L316.5,167"/>
+<circle class="badge-err" cx="230" cy="247" r="9"/><path class="badge-mark" d="M226.5,243.5 L233.5,250.5 M233.5,243.5 L226.5,250.5"/>
+<rect class="tag" x="799" y="160" width="32" height="20" rx="10"/><text class="tag-text" x="815" y="170" dy="0.35em" text-anchor="middle">no</text>
+<rect class="tag" x="701" y="250" width="38" height="20" rx="10"/><text class="tag-text" x="720" y="260" dy="0.35em" text-anchor="middle">yes</text>
+<rect class="tag" x="701" y="426" width="38" height="20" rx="10"/><text class="tag-text" x="720" y="436" dy="0.35em" text-anchor="middle">yes</text>
+<rect class="tag" x="605.5" y="340" width="32" height="20" rx="10"/><text class="tag-text" x="621.5" y="350" dy="0.35em" text-anchor="middle">no</text>
+<rect class="tag" x="311.5" y="340" width="68" height="20" rx="10"/><text class="tag-text" x="345.5" y="350" dy="0.35em" text-anchor="middle">git pull</text>
+</svg>

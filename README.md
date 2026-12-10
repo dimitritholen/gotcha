@@ -1,0 +1,59 @@
+# gotcha
+
+A skill that lets Claude Code (and Codex and Pi) remember the pitfalls it hits and the conventions you state, and read them back only when a task needs them. It starts empty: the gotchas are yours.
+
+## Why
+
+[The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/) (Thariq Shihipar, July 2026) argues that newer models get overconstrained by long system prompts, CLAUDE.md files and skills. Its advice, which this repo follows:
+
+- **Spend context on gotchas, not the obvious.** "Avoid stating 'the obvious' things Claude should know by looking at your file system or your repo." Each entry here is something that cost real time and that the model would not get right unaided.
+- **Load the right context at the right time.** Rather than "a central repository for every known practice", use "a tree of files that can be loaded at the right time". Only the skill's description is always loaded; a domain file is read when a task touches that domain.
+- **Skills are lightweight guides.** They hold knowledge "particular to you, your team, or product", and long ones are split into many files.
+- **Codebase gotchas live in the codebase.** A pitfall that would catch anyone working in a repo belongs in that repo. So there are two levels: a global skill for what is personal (your machine, accounts and tools) or spans projects, and a `project-gotchas` skill inside each project, committed with its code so the whole team's agents get it.
+
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/how-it-works-dark.svg">
+  <img alt="Flow: a new task checks the always-loaded skill description; if it touches a listed domain the agent reads that domain file, then works. On a pitfall or stated convention it checks whether it only concerns this project: if so it adds it to the project skill, otherwise to the global skill, which other machines get with git pull." src="docs/how-it-works-light.svg">
+</picture>
+
+| Level | Where | What goes there |
+|---|---|---|
+| Global | `~/.claude/skills/gotchas/<domain>.md` (a symlink into your clone of this repo) | Your machine, accounts and tools; pitfalls of libraries or services you use across projects |
+| Project | `<project>/.claude/skills/project-gotchas/<domain>.md` | Pitfalls of that codebase, its build, deploy and test data; left uncommitted for you to commit with your work |
+
+Each entry is short: symptom, cause, fix, and where it was verified. Entries that turn out wrong, get fixed upstream, or stop being needed are deleted.
+
+## Install
+
+Your gotchas will be about your machines and projects, so keep them in your own repo:
+
+1. **Use this template** on GitHub to create your own repository (private is a good default), then clone it:
+   ```sh
+   git clone git@github.com:<you>/gotchas.git ~/gotchas
+   ~/gotchas/install.sh              # claude, codex and pi
+   ~/gotchas/install.sh claude       # or a subset
+   ```
+2. Start a new agent session.
+
+`install.sh` (Linux, macOS, WSL; safe to rerun):
+
+- symlinks `skill/` to `~/.agents/skills/gotchas` (read by Codex and Pi) and, for Claude, `~/.claude/skills/gotchas`, so the gotchas the agent adds land in your repo;
+- adds or refreshes a one-line `<!-- gotchas:start -->` … `<!-- gotchas:end -->` block in `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.pi/agent/AGENTS.md` that tells the agent to record pitfalls.
+
+If those files are generated (e.g. by chezmoi), put the same block in their source with exactly the installer's text, or the next apply removes it.
+
+## Use
+
+- **Day to day:** just work. The agent reads a domain file when the task calls for it, and adds a gotcha, telling you where, when it hits one.
+- **Add one yourself:** say "add a gotcha: …" or state a convention ("from now on, …").
+- **Project gotchas:** the first one in a project creates `.claude/skills/project-gotchas/` from `skill/project-skill.md`. Review and commit it like any other change; teammates using Claude Code get it with the code, without installing anything.
+- **Sync:** the agent commits and pushes global gotchas from whichever machine found them; `git pull` in your clone to get them elsewhere.
+- **Prune:** now and then, read a domain file and delete what is stale or obvious. `/doctor` in Claude Code helps size skills.
+
+Project-level gotchas load automatically in Claude Code, which reads `.claude/skills/` in the project. Whether Codex and Pi pick up a project's `.claude/skills/` depends on their version; if not, mention the path in the project's `AGENTS.md`.
+
+## License
+
+MIT

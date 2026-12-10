@@ -25,6 +25,10 @@ BLOCK
 write_block() {
   mkdir -p "$(dirname "$1")"
   touch "$1"
+  if grep -q '<!-- gotchas:start -->' "$1" && ! grep -q '<!-- gotchas:end -->' "$1"; then
+    echo "$1 has <!-- gotchas:start --> without <!-- gotchas:end -->; fix it by hand and rerun" >&2
+    exit 1
+  fi
   if grep -q '<!-- gotchas:start -->' "$1"; then
     tmp=$(mktemp)
     awk -v block="$block" '

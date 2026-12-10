@@ -10,6 +10,7 @@ A skill that lets Claude Code (and Codex and Pi) remember the pitfalls it hits a
 - **Load the right context at the right time.** Rather than "a central repository for every known practice", use "a tree of files that can be loaded at the right time". Only the skill's description is always loaded; a domain file is read when a task touches that domain.
 - **Skills are lightweight guides.** They hold knowledge "particular to you, your team, or product", and long ones are split into many files.
 - **Codebase gotchas live in the codebase.** A pitfall that would catch anyone working in a repo belongs in that repo. So there are two levels: a global skill for what is personal (your machine, accounts and tools) or spans projects, and a `project-gotchas` skill inside each project, committed with its code so the whole team's agents get it.
+- **Not auto-memory, on purpose.** The article moves notes into Claude's auto-memory. Gotchas live in a git repo instead, so they sync across machines, can be reviewed, and work in Codex and Pi too.
 
 ## How it works
 
@@ -21,7 +22,7 @@ A skill that lets Claude Code (and Codex and Pi) remember the pitfalls it hits a
 | Level | Where | What goes there |
 |---|---|---|
 | Global | `~/.claude/skills/gotchas/<domain>.md` (a symlink into your clone of this repo) | Your machine, accounts and tools; pitfalls of libraries or services you use across projects |
-| Project | `<project>/.claude/skills/project-gotchas/<domain>.md` | Pitfalls of that codebase, its build, deploy and test data; left uncommitted for you to commit with your work |
+| Project | `<project>/.claude/skills/project-gotchas/<domain>.md` | Pitfalls of that codebase, its build, deploy and test data; committed on the task branch, so they arrive with the PR |
 
 Each entry is short: symptom, cause, fix, and where it was verified. Entries that turn out wrong, get fixed upstream, or stop being needed are deleted.
 
@@ -48,11 +49,11 @@ If those files are generated (e.g. by chezmoi), put the same block in their sour
 
 - **Day to day:** just work. The agent reads a domain file when the task calls for it, and adds a gotcha, telling you where, when it hits one.
 - **Add one yourself:** say "add a gotcha: …" or state a convention ("from now on, …").
-- **Project gotchas:** the first one in a project creates `.claude/skills/project-gotchas/` from `skill/project-skill.md`. Review and commit it like any other change; teammates using Claude Code get it with the code, without installing anything.
+- **Project gotchas:** the first one in a project creates `.claude/skills/project-gotchas/` from `skill/project-skill.md`. It is committed on the task branch as its own commit, so you review it in the PR; teammates using Claude Code get it with the code, without installing anything.
 - **Sync:** the agent commits and pushes global gotchas from whichever machine found them; `git pull` in your clone to get them elsewhere.
 - **Prune:** now and then, read a domain file and delete what is stale or obvious. `/doctor` in Claude Code helps size skills.
 
-Project-level gotchas load automatically in Claude Code, which reads `.claude/skills/` in the project. Whether Codex and Pi pick up a project's `.claude/skills/` depends on their version; if not, mention the path in the project's `AGENTS.md`.
+Project gotchas load by themselves only in Claude Code, which reads a project's `.claude/skills/`. Codex and Pi read `.agents/skills/` instead; the global skill tells them to read the project's table, so the knowledge still reaches them once the global skill is loaded.
 
 ## License
 

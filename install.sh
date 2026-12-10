@@ -2,6 +2,14 @@
 set -eu
 
 repo=$(cd "$(dirname "$0")" && pwd)
+dir=$HOME/.gotchas
+while getopts d: opt; do
+  case $opt in
+    d) dir=$OPTARG ;;
+    *) echo "usage: install.sh [-d gotchas-dir] [claude] [codex] [pi]" >&2; exit 1 ;;
+  esac
+done
+shift $((OPTIND - 1))
 agents=${*:-claude codex pi}
 
 link() {
@@ -46,12 +54,21 @@ write_block() {
   fi
 }
 
-link "$repo/skill" "$HOME/.agents/skills/gotchas"
+mkdir -p "$dir"
+dir=$(cd "$dir" && pwd)
+if [ ! -e "$dir/SKILL.md" ]; then
+  cp "$repo/core/skill-template.md" "$dir/SKILL.md"
+  echo "created $dir/SKILL.md"
+fi
+link "$repo/core" "$dir/core"
+grep -qx core "$dir/.gitignore" 2>/dev/null || { printf 'core\n' >> "$dir/.gitignore"; echo "ignored core in $dir/.gitignore"; }
+
+link "$dir" "$HOME/.agents/skills/gotchas"
 
 for agent in $agents; do
   case $agent in
     claude)
-      link "$repo/skill" "$HOME/.claude/skills/gotchas"
+      link "$dir" "$HOME/.claude/skills/gotchas"
       write_block "$HOME/.claude/CLAUDE.md"
       ;;
     codex) write_block "$HOME/.codex/AGENTS.md" ;;

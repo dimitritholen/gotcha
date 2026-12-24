@@ -47,3 +47,9 @@ jobs:
           grep before ~/.claude/CLAUDE.md
           grep after ~/.claude/CLAUDE.md
           ! grep old ~/.claude/CLAUDE.md
+      - name: Reversed markers are refused and the file is left alone
+        run: |
+          printf '<!-- gotchas:end -->\n<!-- gotchas:start -->\nkeep\n' > bad
+          cp bad ~/.claude/CLAUDE.md
+          if ${{ matrix.run }}; then exit 1; fi
+          cmp bad ~/.claude/CLAUDE.md

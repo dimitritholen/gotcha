@@ -72,6 +72,7 @@ If those files are generated (e.g. by chezmoi), put the same block in their sour
 - **Project gotchas:** the first one in a project creates `.claude/skills/project-gotchas/` from `core/project-skill.md`. It is committed on the task branch as its own commit, so you review it in the PR; teammates using Claude Code get it with the code, without installing anything.
 - **Update:** get the latest rules and installers in your copy; your gotchas are not touched:
   ```sh
+  cd ~/gotchas
   git fetch https://github.com/dimitritholen/gotcha.git main
   git checkout FETCH_HEAD -- core install.sh install.ps1
   git commit -m "Update gotcha"

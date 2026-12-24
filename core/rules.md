@@ -18,4 +18,4 @@ The gotchas directory is the one that holds `SKILL.md` and `core/`: the user's o
 - No general knowledge and no copies of official docs; link to them instead.
 - Delete an entry once it is wrong, fixed upstream, or something the model now gets right without it.
 - Never edit files under `core/`; they come from the gotcha repo and are replaced on update.
-- Check `git -C <gotchas dir> remote get-url origin`. If it is the user's own repo, pull before editing, and commit and push after. If it is `dimitritholen/gotcha`, that is the public original: commit, but never push, and tell the user the gotcha is only on this machine.
+- Check `git -C <gotchas dir> remote get-url --push origin`. If it is the user's own repo, pull before editing, and commit and push after. If it is `dimitritholen/gotcha`, that is the public original: commit, but never push, and tell the user the gotcha is only on this machine.

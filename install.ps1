@@ -32,8 +32,8 @@ function WriteBlock($path) {
     $nl = if ($text -match "`r`n" -or $text -eq '') { "`r`n" } else { "`n" }
     $new = $block -join $nl
     $hasStart = $text.Contains('<!-- gotchas:start -->')
-    if ($hasStart -and -not $text.Contains('<!-- gotchas:end -->')) {
-        throw "$path has <!-- gotchas:start --> without <!-- gotchas:end -->; fix it by hand and rerun"
+    if ($hasStart -and $text -notmatch '(?s)<!-- gotchas:start -->.*<!-- gotchas:end -->') {
+        throw "$path has <!-- gotchas:start --> without <!-- gotchas:end --> after it; fix it by hand and rerun"
     }
     if ($hasStart) {
         $text = [regex]::Replace($text, '(?s)<!-- gotchas:start -->.*?<!-- gotchas:end -->', { param($m) $new })

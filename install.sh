@@ -2,14 +2,9 @@
 set -eu
 
 repo=$(cd "$(dirname "$0")" && pwd)
-dir=$HOME/.gotchas
-while getopts d: opt; do
-  case $opt in
-    d) dir=$OPTARG ;;
-    *) echo "usage: install.sh [-d gotchas-dir] [claude] [codex] [pi]" >&2; exit 1 ;;
-  esac
-done
-shift $((OPTIND - 1))
+case $(uname -s) in
+  MINGW* | MSYS*) exec powershell -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$repo/install.ps1")" "$@" ;;
+esac
 agents=${*:-claude codex pi}
 
 link() {
@@ -39,8 +34,8 @@ write_block() {
   fi
   if grep -q '<!-- gotchas:start -->' "$1"; then
     tmp=$(mktemp)
-    awk -v block="$block" '
-      /<!-- gotchas:start -->/ { print block; skip = 1; next }
+    block=$block awk '
+      /<!-- gotchas:start -->/ { print ENVIRON["block"]; skip = 1; next }
       /<!-- gotchas:end -->/ { skip = 0; next }
       !skip
     ' "$1" > "$tmp"
@@ -54,21 +49,12 @@ write_block() {
   fi
 }
 
-mkdir -p "$dir"
-dir=$(cd "$dir" && pwd)
-if [ ! -e "$dir/SKILL.md" ]; then
-  cp "$repo/core/skill-template.md" "$dir/SKILL.md"
-  echo "created $dir/SKILL.md"
-fi
-link "$repo/core" "$dir/core"
-grep -qx core "$dir/.gitignore" 2>/dev/null || { printf 'core\n' >> "$dir/.gitignore"; echo "ignored core in $dir/.gitignore"; }
-
-link "$dir" "$HOME/.agents/skills/gotchas"
+link "$repo" "$HOME/.agents/skills/gotchas"
 
 for agent in $agents; do
   case $agent in
     claude)
-      link "$dir" "$HOME/.claude/skills/gotchas"
+      link "$repo" "$HOME/.claude/skills/gotchas"
       write_block "$HOME/.claude/CLAUDE.md"
       ;;
     codex) write_block "$HOME/.codex/AGENTS.md" ;;

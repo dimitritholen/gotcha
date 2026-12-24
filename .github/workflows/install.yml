@@ -1,0 +1,44 @@
+name: install
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  install:
+    if: github.repository == 'dimitritholen/gotcha'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, run: ./install.sh }
+          - { os: macos-latest, run: ./install.sh }
+          - { os: windows-latest, run: ./install.sh }
+          - { os: windows-latest, run: powershell -ExecutionPolicy Bypass -File install.ps1 }
+          - { os: windows-latest, run: pwsh -File install.ps1 }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p ~/.claude
+          printf 'before\n<!-- gotchas:start -->\nold\n<!-- gotchas:end -->\nafter\n' > ~/.claude/CLAUDE.md
+      - run: ${{ matrix.run }}
+      - run: ${{ matrix.run }}
+      - name: Gotchas written through the links land in this copy
+        run: |
+          echo claude > ~/.claude/skills/gotchas/a.md
+          echo agents > ~/.agents/skills/gotchas/b.md
+          grep claude a.md
+          grep agents b.md
+          test -f ~/.claude/skills/gotchas/core/rules.md
+          for f in ~/.claude/CLAUDE.md ~/.codex/AGENTS.md ~/.pi/agent/AGENTS.md; do
+            test "$(grep -c 'gotchas:start' "$f")" = 1
+            grep -q 'non-obvious pitfall' "$f"
+          done
+          grep before ~/.claude/CLAUDE.md
+          grep after ~/.claude/CLAUDE.md
+          ! grep old ~/.claude/CLAUDE.md

@@ -1,5 +1,4 @@
 param(
-    [string]$Dir = (Join-Path $env:USERPROFILE '.gotchas'),
     [Parameter(Position = 0, ValueFromRemainingArguments = $true)]
     [string[]]$Agents = @('claude', 'codex', 'pi')
 )
@@ -33,8 +32,8 @@ function WriteBlock($path) {
     $nl = if ($text -match "`r`n" -or $text -eq '') { "`r`n" } else { "`n" }
     $new = $block -join $nl
     $hasStart = $text.Contains('<!-- gotchas:start -->')
-    if ($hasStart -and -not $text.Contains('<!-- gotchas:end -->')) {
-        throw "$path has <!-- gotchas:start --> without <!-- gotchas:end -->; fix it by hand and rerun"
+    if ($hasStart -and $text -notmatch '(?s)<!-- gotchas:start -->.*<!-- gotchas:end -->') {
+        throw "$path has <!-- gotchas:start --> without <!-- gotchas:end --> after it; fix it by hand and rerun"
     }
     if ($hasStart) {
         $text = [regex]::Replace($text, '(?s)<!-- gotchas:start -->.*?<!-- gotchas:end -->', { param($m) $new })
@@ -48,26 +47,11 @@ function WriteBlock($path) {
     [IO.File]::WriteAllText($path, $text, $utf8)
 }
 
-New-Item -ItemType Directory -Force -Path $Dir | Out-Null
-$Dir = (Resolve-Path -LiteralPath $Dir).Path
-$skill = Join-Path $Dir 'SKILL.md'
-if (-not (Test-Path -LiteralPath $skill)) {
-    Copy-Item (Join-Path $repo 'core\skill-template.md') $skill
-    Write-Output "created $skill"
-}
-Link (Join-Path $repo 'core') (Join-Path $Dir 'core')
-$ignore = Join-Path $Dir '.gitignore'
-$lines = if (Test-Path -LiteralPath $ignore) { [IO.File]::ReadAllLines($ignore) } else { @() }
-if ($lines -notcontains 'core') {
-    [IO.File]::AppendAllText($ignore, "core`n", $utf8)
-    Write-Output "ignored core in $ignore"
-}
-
-Link $Dir (Join-Path $env:USERPROFILE '.agents\skills\gotchas')
+Link $repo (Join-Path $env:USERPROFILE '.agents\skills\gotchas')
 foreach ($agent in $Agents) {
     switch ($agent) {
         'claude' {
-            Link $Dir (Join-Path $env:USERPROFILE '.claude\skills\gotchas')
+            Link $repo (Join-Path $env:USERPROFILE '.claude\skills\gotchas')
             WriteBlock (Join-Path $env:USERPROFILE '.claude\CLAUDE.md')
         }
         'codex' { WriteBlock (Join-Path $env:USERPROFILE '.codex\AGENTS.md') }

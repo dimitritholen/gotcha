@@ -12,11 +12,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-latest, run: ./install.sh }
-          - { os: macos-latest, run: ./install.sh }
-          - { os: windows-latest, run: ./install.sh }
-          - { os: windows-latest, run: powershell -ExecutionPolicy Bypass -File install.ps1 }
-          - { os: windows-latest, run: pwsh -File install.ps1 }
+          - os: ubuntu-latest
+            run: ./install.sh
+          - os: macos-latest
+            run: ./install.sh
+          - os: windows-latest
+            run: ./install.sh
+          - os: windows-latest
+            run: powershell -ExecutionPolicy Bypass -File install.ps1
+          - os: windows-latest
+            run: pwsh -File install.ps1
     runs-on: ${{ matrix.os }}
     defaults:
       run:

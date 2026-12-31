@@ -32,7 +32,7 @@ Global gotchas are about your machine, accounts and tools, or libraries and serv
 **1. Make your own copy.** Click **Use this template** on GitHub and make it private, because gotchas describe your machines, accounts and projects. (A fork of a public repo is always public, so don't fork.) Then clone it wherever you want to keep it:
 
 ```sh
-git clone https://github.com/<you>/gotchas.git ~/gotchas
+git clone https://github.com/<you>/gotcha.git ~/gotchas
 ```
 
 Only one machine and no need to sync? Clone this repo directly instead: `git clone https://github.com/dimitritholen/gotcha.git ~/gotchas`. Your gotchas then stay local.

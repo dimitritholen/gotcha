@@ -6,7 +6,9 @@ Gotcha is a skill for Claude Code, Codex and Pi that records hard-won fixes and 
 
 Your notes are plain Markdown in your own Git repo: reviewable, portable across agents, and syncable across machines. The template starts empty and learns from your work.
 
-[**Watch the 44-second explainer**](docs/gotcha-landscape.mp4) · [Install](#install) · [Use](#use)
+https://github.com/user-attachments/assets/36791c7b-de8c-4e11-ab87-550262511b2d
+
+[Install](#install) · [Use](#use)
 
 ## Why
 

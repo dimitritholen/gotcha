@@ -1,16 +1,24 @@
 # gotcha
 
-A skill that lets Claude Code (and Codex and Pi) remember the pitfalls it hits and the conventions you state, and read them back only when a task needs them. It starts empty: you make your own copy of this repo, and your gotchas are stored in it.
+**Stop teaching your coding agent the same lesson twice.**
+
+Gotcha is a skill for Claude Code, Codex and Pi that records hard-won fixes and your conventions, then reads them back when a task needs them. Not another growing wall of instructions: just the knowledge relevant to the work at hand.
+
+Your notes are plain Markdown in your own Git repo: reviewable, portable across agents, and syncable across machines. The template starts empty and learns from your work.
+
+[**Watch the 44-second explainer**](docs/gotcha-landscape.mp4) · [Install](#install) · [Use](#use)
 
 ## Why
 
-[The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/) (Thariq Shihipar, July 2026) argues that newer models get overconstrained by long system prompts, CLAUDE.md files and skills. Its advice, which this repo follows:
+A workaround you found yesterday should not cost another debugging session tomorrow. But putting every lesson in `CLAUDE.md` makes every task carry instructions it does not need.
 
-- **Spend context on gotchas, not the obvious.** "Avoid stating 'the obvious' things Claude should know by looking at your file system or your repo." Each entry here is something that cost real time and that the model would not get right unaided.
-- **Load the right context at the right time.** Rather than "a central repository for every known practice", use "a tree of files that can be loaded at the right time". Only the skill's description is always loaded; a domain file is read when a task touches that domain.
-- **Skills are lightweight guides.** They hold knowledge "particular to you, your team, or product", and long ones are split into many files.
-- **Codebase gotchas live in the codebase.** A pitfall that would catch anyone working in a repo belongs in that repo. So there are two levels: a global skill for what is personal (your machine, accounts and tools) or spans projects, and a `project-gotchas` skill inside each project, committed with its code so the whole team's agents get it.
-- **Not auto-memory, on purpose.** The article moves notes into Claude's auto-memory. Gotchas are plain files in your own git repo instead, so they sync across machines, can be reviewed, and work in Codex and Pi too.
+Anthropic's [context engineering guidance](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/) recommends lightweight instructions, non-obvious gotchas, and loading details only when needed. Gotcha applies that approach:
+
+- **Remember the exceptions, not the manual.** Short entries capture the symptom, cause, fix and where it was verified. No copies of general documentation.
+- **Load by domain.** The skill description advertises the topics; the agent reads the relevant file when a task touches one.
+- **Keep shared lessons with the code.** Project-specific gotchas go into the project's own skill; personal and cross-project lessons go into your private copy.
+
+**Why not just auto-memory?** Claude's auto-memory is useful, and Anthropic recommends it. Gotcha is a deliberate alternative for notes you want to review in Git, sync yourself, and use across Claude Code, Codex and Pi. It is an independent project, not an Anthropic product.
 
 ## How it works
 
@@ -29,7 +37,9 @@ Global gotchas are about your machine, accounts and tools, or libraries and serv
 
 ## Install
 
-**1. Make your own copy.** Click **Use this template** on GitHub and make it private, because gotchas describe your machines, accounts and projects. (A fork of a public repo is always public, so don't fork.) Then clone it wherever you want to keep it:
+You need Git and at least one of Claude Code, Codex or Pi already installed.
+
+**1. Make your own copy.** Click [**Use this template**](https://github.com/new?template_name=gotcha&template_owner=dimitritholen) on GitHub, name the new repo `gotcha`, and choose **Private**. Gotchas can describe your machines, accounts and projects; do not store passwords or tokens, even in a private repo. (A fork of a public repo is always public, so don't fork.) Replace `<you>` with your GitHub username and clone your copy:
 
 ```sh
 git clone https://github.com/<you>/gotcha.git ~/gotchas
@@ -49,7 +59,7 @@ Linux, macOS, WSL and Git Bash:
 Windows PowerShell (5.1 or 7, no admin rights needed):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File $HOME\gotchas\install.ps1
+powershell -ExecutionPolicy Bypass -File "$HOME\gotchas\install.ps1"
 ```
 
 **3. Start a new agent session.**
@@ -61,7 +71,7 @@ The installer is safe to rerun; do so if you move your copy. It:
 
 If those files are generated (e.g. by chezmoi), put the same block in their source with exactly the installer's text, or the next apply removes it.
 
-**More machines:** clone your copy and run the installer on each. The agent pulls before and pushes after each global gotcha it adds.
+**More machines:** clone your copy and run the installer on each. The skill instructs the agent to pull before editing global gotchas, then commit and push afterward, so Git must have working credentials for your private repo. These notes are pushed automatically; keep secrets out.
 
 **Coming from the version that used `~/.gotchas`:** copy your `SKILL.md` and domain files from there into your copy, without `core`, then run the installer.
 
@@ -80,6 +90,14 @@ If those files are generated (e.g. by chezmoi), put the same block in their sour
 - **Prune:** now and then, read a domain file and delete what is stale or obvious. `/doctor` in Claude Code helps size skills.
 
 Project gotchas load by themselves only in Claude Code, which reads a project's `.claude/skills/`. Codex and Pi read `.agents/skills/` instead; the global skill tells them to read the project's table, so the knowledge still reaches them once the global skill is loaded.
+
+## References
+
+The ideas behind Gotcha, from Anthropic:
+
+- [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/) — Thariq Shihipar on keeping instructions lightweight, focusing on gotchas, and using auto-memory. Gotcha follows the context advice, but chooses Git-backed skills for portability.
+- [Lessons from building Claude Code: How we use skills](https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/) — practical guidance on gotchas and splitting skills into files loaded on demand.
+- [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) — why context is a limited resource and why agents should retrieve information when they need it.
 
 ## License
 

@@ -103,10 +103,10 @@ If those files are generated (e.g. by chezmoi), put the same block in their sour
   git checkout FETCH_HEAD -- core install.sh install.ps1
   git commit -m "Update gotcha"
   ```
-  Then rerun the installer, which refreshes the block in your agents' instruction files.
+  Then rerun the installer, which refreshes the block in your agents' instruction files. If the `description` in your `SKILL.md` is over 1000 characters, shorten it to domain names.
 - **Prune:** now and then, read a domain file and delete what is stale or obvious. `/doctor` in Claude Code helps size skills.
 
-Project gotchas load by themselves only in Claude Code, which reads a project's `.claude/skills/`. Codex and Pi read `.agents/skills/` instead; the global skill tells them to read the project's table, and if the project has an `AGENTS.md`, the agent adds a line there that points to it, so teammates without Gotcha get the knowledge too.
+Project gotchas load by themselves only in Claude Code, which reads a project's `.claude/skills/`. Codex and Pi read `.agents/skills/` instead; the global skill tells them to read the project's table, and if the project has an `AGENTS.md`, the agent adds a line there that points to it when it next records a project gotcha, so teammates without Gotcha get the knowledge too.
 
 ## References
 

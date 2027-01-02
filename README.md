@@ -22,6 +22,20 @@ Anthropic's [context engineering guidance](https://claude.dev/blog/the-new-rules
 
 **Why not just auto-memory?** Claude's auto-memory is useful, and Anthropic recommends it. Gotcha is a deliberate alternative for notes you want to review in Git, sync yourself, and use across Claude Code, Codex and Pi. It is an independent project, not an Anthropic product.
 
+## Example
+
+An entry in `css.md`:
+
+```markdown
+## `max-width: 100%` does nothing in a grid that only sets `place-items: center`
+- Symptom: a dialog with `width: 1000px; max-width: 100%` inside a centred grid runs off the right edge of a smaller window.
+- Cause: the grid has an implicit `auto` column, which grows to the item's 1000 px; 100% is then 1000 px too.
+- Fix: `grid-template-columns: minmax(0, 1fr)` on the grid.
+- Source: Edge 159, 1000 px without and 900 px with the fix in a 900 px grid, 2026-12-24.
+```
+
+The table in `SKILL.md` points to it, and the skill's `description` only names the domain (`CSS`).
+
 ## How it works
 
 <picture>
@@ -69,7 +83,7 @@ powershell -ExecutionPolicy Bypass -File "$HOME\gotchas\install.ps1"
 The installer is safe to rerun; do so if you move your copy. It:
 
 - links your copy as `~/.agents/skills/gotchas` (read by Codex and Pi) and, for Claude, `~/.claude/skills/gotchas`, so the gotchas the agent adds land in your copy (symlinks, or junctions on Windows);
-- adds or refreshes a short `<!-- gotchas:start -->` … `<!-- gotchas:end -->` block in `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.pi/agent/AGENTS.md` that tells the agent to record pitfalls.
+- adds or refreshes a short `<!-- gotchas:start -->` … `<!-- gotchas:end -->` block in `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.pi/agent/AGENTS.md` that tells the agent to check the gotchas before working with a tool or library, and to record new pitfalls.
 
 If those files are generated (e.g. by chezmoi), put the same block in their source with exactly the installer's text, or the next apply removes it.
 
@@ -89,9 +103,10 @@ If those files are generated (e.g. by chezmoi), put the same block in their sour
   git checkout FETCH_HEAD -- core install.sh install.ps1
   git commit -m "Update gotcha"
   ```
+  Then rerun the installer, which refreshes the block in your agents' instruction files.
 - **Prune:** now and then, read a domain file and delete what is stale or obvious. `/doctor` in Claude Code helps size skills.
 
-Project gotchas load by themselves only in Claude Code, which reads a project's `.claude/skills/`. Codex and Pi read `.agents/skills/` instead; the global skill tells them to read the project's table, so the knowledge still reaches them once the global skill is loaded.
+Project gotchas load by themselves only in Claude Code, which reads a project's `.claude/skills/`. Codex and Pi read `.agents/skills/` instead; the global skill tells them to read the project's table, and if the project has an `AGENTS.md`, the agent adds a line there that points to it, so teammates without Gotcha get the knowledge too.
 
 ## References
 

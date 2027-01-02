@@ -9,6 +9,7 @@ $utf8 = New-Object System.Text.UTF8Encoding $false
 $block = @(
     '<!-- gotchas:start -->'
     '## Gotchas'
+    '- Before working with a tool or library, check the table in the `gotchas` skill and read the matching file.'
     '- When you hit a non-obvious pitfall, or I state a fixed convention, add it to the `gotchas` skill (not to auto-memory) and tell me.'
     '<!-- gotchas:end -->'
 )

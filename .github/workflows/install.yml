@@ -43,6 +43,7 @@ jobs:
           for f in ~/.claude/CLAUDE.md ~/.codex/AGENTS.md ~/.pi/agent/AGENTS.md; do
             test "$(grep -c 'gotchas:start' "$f")" = 1
             grep -q 'non-obvious pitfall' "$f"
+            grep -q 'read the matching file' "$f"
           done
           grep before ~/.claude/CLAUDE.md
           grep after ~/.claude/CLAUDE.md

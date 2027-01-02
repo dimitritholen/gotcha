@@ -10,4 +10,4 @@ Pitfalls that catch anyone working in this project. Read only the file for the d
 | Domain | File |
 |---|---|
 
-New domain: create `<domain>.md`, add a row to the table, and put the domain at the front of the `description`.
+New domain: create `<domain>.md`, add a row to the table, and put the domain's name, without details, at the front of the `description` (at most 1000 characters).
